@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FINANCIAL DOMINO | Domino Path</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #020617;
+            overflow: hidden;
+            user-select: none;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(134, 148, 138, 0.2);
+        }
+        .glow-emergency {
+            box-shadow: 0px 0px 8px rgba(239, 68, 68, 0.4);
+        }
+        .glow-teal {
+            box-shadow: 0px 0px 12px rgba(16, 185, 129, 0.3);
+        }
+        .node-pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .cascading-line {
+            stroke-dasharray: 10;
+            animation: dash 10s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+        canvas#graph-canvas {
+            cursor: grab;
+        }
+        canvas#graph-canvas:active {
+            cursor: grabbing;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bbcabf",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#283044",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#ffddb8",
+                        "tertiary": "#ffb3ad",
+                        "on-secondary-container": "#5b3800",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary": "#003824",
+                        "inverse-primary": "#006c49",
+                        "on-secondary": "#472a00",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#68000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#0b1326",
+                        "primary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#002113",
+                        "secondary": "#ffb95f",
+                        "on-primary-container": "#00422b",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-variant": "#2d3449",
+                        "outline-variant": "#3c4a42",
+                        "secondary-container": "#ee9800",
+                        "outline": "#86948a",
+                        "on-secondary-fixed": "#2a1700",
+                        "error-container": "#93000a",
+                        "surface-container": "#171f33",
+                        "on-tertiary-container": "#79000e",
+                        "on-primary-fixed-variant": "#005236",
+                        "primary-container": "#10b981",
+                        "tertiary-container": "#ff7a73",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-surface": "#dae2fd",
+                        "primary": "#4edea3",
+                        "background": "#0b1326",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-high": "#222a3d",
+                        "surface-tint": "#4edea3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "data-mono-sm": ["JetBrains Mono"],
+                        "data-mono-lg": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "data-mono-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "data-mono-lg": ["18px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex flex-col h-screen font-body-lg text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm z-50 flex justify-between items-center px-container-padding h-16">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary dark:text-primary">FINANCIAL DOMINO</span>
+<div class="h-4 w-px bg-outline-variant/40 mx-2"></div>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant opacity-60">DOMINO PATH ENGINE v4.2</span>
+</div>
+<nav class="hidden md:flex gap-stack-lg">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-data-mono-sm text-data-mono-sm cursor-pointer" href="#">Risk Dashboard</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-data-mono-sm text-data-mono-sm cursor-pointer" href="#">Domino Path</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-data-mono-sm text-data-mono-sm cursor-pointer" href="#">Institution Directory</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-data-mono-sm text-data-mono-sm cursor-pointer" href="#">Stress Test Simulator</a>
+</nav>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="settings">settings</button>
+<button class="material-symbols-outlined text-primary glow-teal cursor-pointer" data-icon="terminal">terminal</button>
+<div class="w-8 h-8 rounded-full border border-primary/40 overflow-hidden ml-2">
+<img class="w-full h-full object-cover" data-alt="A portrait of a senior financial regulator in a high-tech control center, soft blue ambient light reflecting off their face, professional attire, cinematic lighting, 8k resolution, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQmUIMGvy3l_-OmfeauDzQQ5XOlubPuwkKylM13YFzCiFQjXVnTxQvtR9lcFgMTtEpQL2gPU8mSLu8jhNtku7Udy1GT7d0lppYJGDai7C5LaNetX4r2ny56VfvxsoDPrq8vxo4SUERf13AVLyx7MEpWbSQJ_XSl7SuEBHDLcLVDqyT5M2LeDqidc7OdveIj5YfSJ1RNRaHBVZqkxpZzdIALA2_NGhKh2J4RtRKt9ZHWZAtBXGd_rfASSDQcE6_3z59DKMxftP6_j2X"/>
+</div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar -->
+<aside class="h-full w-64 bg-surface-container border-r border-outline-variant/20 flex flex-col py-stack-lg z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></div>
+<span class="font-label-caps text-label-caps text-on-surface tracking-widest">MISSION CONTROL</span>
+</div>
+<p class="text-on-surface-variant opacity-70 font-data-mono-sm text-[10px]">Global Risk Matrix Active</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="px-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-l-4 border-primary font-label-caps text-label-caps transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+                        DOMINO PATH
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface font-label-caps text-label-caps transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+                        DIRECTORY
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface font-label-caps text-label-caps transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="simulation">simulation</span>
+                        STRESS TEST
+                    </a>
+</div>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary py-3 px-4 rounded-lg flex items-center justify-center gap-2 text-on-primary font-bold font-label-caps tracking-tighter hover:opacity-90 active:scale-95 duration-100 glow-teal">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+                    INITIATE PROTOCOL
+                </button>
+<div class="mt-8 flex justify-between px-2 text-on-surface-variant opacity-50">
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface" data-icon="help_center">help_center</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface" data-icon="history_edu">history_edu</span>
+</div>
+<span class="font-data-mono-sm text-[10px]">v.4.2.0</span>
+</div>
+</div>
+</aside>
+<!-- Main Visualization Area -->
+<div class="flex-1 relative bg-surface-container-lowest">
+<!-- Background Shader / Grid -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#10b981 0.5px, transparent 0.5px); background-size: 32px 32px;"></div>
+
+<!-- Graph Interaction Canvas -->
+<div class="absolute inset-0 z-10 overflow-hidden flex items-center justify-center" id="graph-container">
+<!-- SVG Network Graph Simulation -->
+<svg class="max-w-full max-h-full" height="800" viewbox="0 0 1200 800" width="1200">
+<!-- Connections (Dynamic Lines) -->
+<g opacity="0.6" stroke="#3c4a42" stroke-width="1.5">
+<line class="cascading-line" x1="600" x2="400" y1="400" y2="300"></line>
+<line class="cascading-line" x1="600" x2="800" y1="400" y2="300"></line>
+<line x1="600" x2="600" y1="400" y2="600"></line>
+<line x1="400" x2="200" y1="300" y2="350"></line>
+<line x1="400" x2="350" y1="300" y2="150"></line>
+<line x1="800" x2="1000" y1="300" y2="250"></line>
+<line x1="800" x2="850" y1="300" y2="500"></line>
+<line x1="600" x2="450" y1="600" y2="700"></line>
+<line x1="600" x2="750" y1="600" y2="700"></line>
+</g>
+<!-- Node Group: Core System -->
+<g transform="translate(600,400)">
+<circle class="glow-teal node-pulse" fill="#0b1326" r="40" stroke="#4edea3" stroke-width="2"></circle>
+<text class="font-data-mono-sm text-[10px]" fill="#dae2fd" text-anchor="middle" y="55">GLOBAL CLEARING</text>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="12" font-weight="bold" text-anchor="middle">100%</text>
+</g>
+<!-- Node Group: Region A -->
+<g transform="translate(400,300)">
+<circle fill="#0b1326" r="25" stroke="#ee9800" stroke-width="2"></circle>
+<text class="font-data-mono-sm text-[10px]" fill="#dae2fd" text-anchor="middle" y="40">EMERGING MARKETS</text>
+<text fill="#ee9800" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">64%</text>
+</g>
+<!-- Node Group: Region B -->
+<g transform="translate(800,300)">
+<circle fill="#0b1326" r="28" stroke="#4edea3" stroke-width="2"></circle>
+<text class="font-data-mono-sm text-[10px]" fill="#dae2fd" text-anchor="middle" y="45">G7 COMMERCIAL</text>
+<text fill="#4edea3" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">92%</text>
+</g>
+<!-- Node Group: Critical Failure -->
+<g transform="translate(200,350)">
+<circle class="glow-emergency" fill="#68000a" r="20" stroke="#ffb4ab" stroke-width="2"></circle>
+<text class="font-data-mono-sm text-[10px]" fill="#ffb4ab" text-anchor="middle" y="35">DERIVATIVE HUB X</text>
+<text fill="#ffb4ab" font-family="JetBrains Mono" font-size="10" font-weight="bold" text-anchor="middle">04%</text>
+</g>
+<!-- More nodes scattered for density -->
+<g transform="translate(1000,250)"><circle fill="#0b1326" r="15" stroke="#4edea3" stroke-width="1.5"></circle></g>
+<g transform="translate(850,500)"><circle fill="#0b1326" r="15" stroke="#ee9800" stroke-width="1.5"></circle></g>
+<g transform="translate(450,700)"><circle fill="#0b1326" r="15" stroke="#4edea3" stroke-width="1.5"></circle></g>
+<g transform="translate(750,700)"><circle fill="#0b1326" r="15" stroke="#4edea3" stroke-width="1.5"></circle></g>
+</svg>
+</div>
+<!-- Overlays -->
+<!-- System Status Top Overlay -->
+<div class="absolute top-gutter left-gutter right-gutter z-30 flex justify-between items-start pointer-events-none">
+<div class="glass-panel p-stack-md rounded-lg flex flex-col gap-unit pointer-events-auto border-l-4 border-primary">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SYSTEM LIQUIDITY</span>
+<div class="flex items-end gap-2">
+<span class="font-data-mono-lg text-headline-md text-primary">$14.22T</span>
+<span class="text-primary font-data-mono-sm mb-1">▲ 0.4%</span>
+</div>
+</div>
+<div class="glass-panel p-stack-md rounded-lg flex flex-col gap-unit pointer-events-auto border-l-4 border-tertiary">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CASCADE ENTROPY</span>
+<div class="flex items-end gap-2">
+<span class="font-data-mono-lg text-headline-md text-tertiary">0.024</span>
+<div class="w-24 h-6 flex items-center">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[24%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend Overlay Bottom Left -->
+<div class="absolute bottom-gutter left-gutter z-30 pointer-events-auto">
+<div class="glass-panel p-4 rounded-lg flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary glow-teal"></div>
+<span class="font-data-mono-sm text-on-surface">STABLE (L &gt; 80%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-data-mono-sm text-on-surface">VOLATILE (L 40-80%)</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-tertiary animate-pulse glow-emergency"></div>
+<span class="font-data-mono-sm text-on-surface">INSOLVENCY (L &lt; 40%)</span>
+</div>
+</div>
+</div>
+<!-- Simulation Controls Bottom Right -->
+<div class="absolute bottom-gutter right-gutter z-30 pointer-events-auto">
+<div class="glass-panel p-1 rounded-full flex items-center gap-1">
+<button class="p-4 hover:bg-surface-container-highest rounded-full text-on-surface transition-all active:scale-90" title="Reset">
+<span class="material-symbols-outlined" data-icon="replay">replay</span>
+</button>
+<button class="p-6 bg-primary rounded-full text-on-primary glow-teal transition-all active:scale-95 flex items-center justify-center" id="play-btn">
+<span class="material-symbols-outlined text-[32px]" data-icon="play_arrow">play_arrow</span>
+</button>
+<button class="p-4 hover:bg-surface-container-highest rounded-full text-on-surface transition-all active:scale-90" title="Step Forward">
+<span class="material-symbols-outlined" data-icon="step_forward">fast_forward</span>
+</button>
+</div>
+<!-- Mini Simulation Panel -->
+<div class="glass-panel mt-4 p-stack-md rounded-lg w-64 border-b-4 border-primary">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-caps text-label-caps">SIMULATION PARAMS</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant cursor-pointer" data-icon="tune">tune</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<label class="font-data-mono-sm text-[10px] opacity-70">CONTAGION SPEED</label>
+<span class="font-data-mono-sm text-[10px]">2.5x</span>
+</div>
+<input class="w-full accent-primary bg-surface-container-highest rounded-full h-1" type="range" value="60"/>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<label class="font-data-mono-sm text-[10px] opacity-70">LEVERAGE RATIO</label>
+<span class="font-data-mono-sm text-[10px]">15:1</span>
+</div>
+<input class="w-full accent-secondary bg-surface-container-highest rounded-full h-1" type="range" value="45"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Data Snippets -->
+<div class="absolute top-1/4 left-3/4 glass-panel p-2 rounded border-l-2 border-primary z-20 pointer-events-none opacity-80">
+<p class="font-data-mono-sm text-[9px] text-primary">LIVE TICK: JPM.NY</p>
+<p class="font-data-mono-lg text-sm">$182.44 (+1.2%)</p>
+</div>
+<div class="absolute bottom-1/3 left-1/4 glass-panel p-2 rounded border-l-2 border-tertiary z-20 pointer-events-none opacity-80">
+<p class="font-data-mono-sm text-[9px] text-tertiary">ALERT: HSBC.LDN</p>
+<p class="font-data-mono-lg text-sm">Liquidity Drain Detected</p>
+</div>
+</div>
+</main>
+<!-- Footer Status Bar -->
+<footer class="h-8 bg-surface-container-low border-t border-outline-variant/10 px-container-padding flex items-center justify-between text-[10px] font-data-mono-sm text-on-surface-variant z-50">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                UPLINK SECURE
+            </div>
+<div class="opacity-40">SERVER: US-EAST-NODE-04</div>
+<div class="opacity-40">LATENCY: 12ms</div>
+</div>
+<div class="flex gap-4">
+<span class="hover:text-primary transition-colors cursor-pointer">TERMS OF ENGAGEMENT</span>
+<span class="hover:text-primary transition-colors cursor-pointer">PRIVACY PROTOCOL</span>
+<span class="text-on-surface">© 2024 FINANCIAL DOMINO CORP.</span>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for Play button
+        const playBtn = document.getElementById('play-btn');
+        let isPlaying = false;
+        
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            const icon = playBtn.querySelector('.material-symbols-outlined');
+            if (isPlaying) {
+                icon.innerText = 'pause';
+                playBtn.classList.remove('bg-primary');
+                playBtn.classList.add('bg-tertiary');
+                playBtn.classList.remove('text-on-primary');
+                playBtn.classList.add('text-on-tertiary');
+                document.body.classList.add('emergency-state');
+            } else {
+                icon.innerText = 'play_arrow';
+                playBtn.classList.add('bg-primary');
+                playBtn.classList.remove('bg-tertiary');
+                playBtn.classList.add('text-on-primary');
+                playBtn.classList.remove('text-on-tertiary');
+                document.body.classList.remove('emergency-state');
+            }
+        });
+
+        // Hover effect for nodes
+        const nodes = document.querySelectorAll('circle');
+        nodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                node.setAttribute('r', parseInt(node.getAttribute('r')) + 5);
+                node.style.transition = 'all 0.3s ease';
+            });
+            node.addEventListener('mouseleave', () => {
+                node.setAttribute('r', parseInt(node.getAttribute('r')) - 5);
+            });
+        });
+
+        // Draggable container placeholder (visual only for prompt)
+        const container = document.getElementById('graph-container');
+        let isDragging = false;
+        let startX, startY, scrollLeft, scrollTop;
+
+        container.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            container.classList.add('active');
+            startX = e.pageX - container.offsetLeft;
+            startY = e.pageY - container.offsetTop;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            isDragging = false;
+        });
+
+        container.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        container.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - container.offsetLeft;
+            const y = e.pageY - container.offsetTop;
+            // logic to move graph would go here in a full app
+        });
+    </script>
+</body></html>

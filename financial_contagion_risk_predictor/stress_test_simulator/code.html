@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Domino | Stress Test Simulator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(134, 148, 138, 0.2);
+        }
+        .glow-tertiary {
+            box-shadow: 0px 0px 12px rgba(239, 68, 68, 0.3);
+        }
+        .glow-primary {
+            box-shadow: 0px 0px 12px rgba(78, 222, 163, 0.2);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #2d3449;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #4edea3;
+            margin-top: -6px;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(78, 222, 163, 0.5);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed": "#2a1700",
+                      "tertiary": "#ffb3ad",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "on-primary-container": "#00422b",
+                      "on-tertiary-fixed-variant": "#930013",
+                      "primary-fixed-dim": "#4edea3",
+                      "on-primary": "#003824",
+                      "inverse-primary": "#006c49",
+                      "on-secondary": "#472a00",
+                      "tertiary-fixed-dim": "#ffb3ad",
+                      "on-tertiary": "#68000a",
+                      "on-tertiary-fixed": "#410004",
+                      "tertiary-fixed": "#ffdad7",
+                      "on-primary-fixed": "#002113",
+                      "surface-container-low": "#131b2e",
+                      "primary": "#4edea3",
+                      "on-surface-variant": "#bbcabf",
+                      "error-container": "#93000a",
+                      "surface": "#0b1326",
+                      "surface-container-highest": "#2d3449",
+                      "primary-fixed": "#6ffbbe",
+                      "on-surface": "#dae2fd",
+                      "on-background": "#dae2fd",
+                      "on-tertiary-container": "#79000e",
+                      "surface-tint": "#4edea3",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "on-secondary-container": "#5b3800",
+                      "primary-container": "#10b981",
+                      "secondary": "#ffb95f",
+                      "surface-container": "#171f33",
+                      "surface-container-high": "#222a3d",
+                      "tertiary-container": "#ff7a73",
+                      "inverse-surface": "#dae2fd",
+                      "surface-variant": "#2d3449",
+                      "surface-dim": "#0b1326",
+                      "inverse-on-surface": "#283044",
+                      "on-primary-fixed-variant": "#005236",
+                      "outline": "#86948a",
+                      "surface-bright": "#31394d",
+                      "secondary-fixed": "#ffddb8",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "background": "#0b1326",
+                      "secondary-container": "#ee9800",
+                      "surface-container-lowest": "#060e20",
+                      "outline-variant": "#3c4a42"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "data-mono-sm": ["JetBrains Mono"],
+                      "data-mono-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "data-mono-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "data-mono-lg": ["18px", {"lineHeight": "1.2", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden font-body-sm selection:bg-primary selection:text-on-primary">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 h-16">
+<div class="flex items-center justify-between px-container-padding h-full w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">hub</span>
+<h1 class="font-display-lg text-headline-md font-bold text-primary uppercase tracking-tighter">FINANCIAL DOMINO</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">DASHBOARD</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">NETWORK GRAPH</a>
+<a class="font-label-caps text-primary font-bold" href="#">STRESS TEST</a>
+<a class="font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">HISTORY</a>
+</nav>
+<div class="flex items-center gap-3 border-l border-outline-variant/30 pl-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">monitoring</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">settings</span>
+</div>
+</div>
+<button class="md:hidden material-symbols-outlined">menu</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-padding max-w-[1440px] mx-auto grid grid-cols-12 gap-gutter">
+<!-- Simulation Background Layer -->
+<div class="fixed inset-0 -z-10 opacity-20 pointer-events-none">
+
+</div>
+<!-- Left Column: Controls -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Patient Zero Selection -->
+<section class="glass-panel rounded-xl p-stack-md">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">coronavirus</span>
+                        PATIENT ZERO
+                    </h2>
+<span class="font-label-caps text-on-surface-variant opacity-60">SELECT ORIGIN</span>
+</div>
+<div class="space-y-stack-sm">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg border border-primary/20 cursor-pointer hover:bg-surface-container-high transition-colors group">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-body-lg font-bold">Global Zenith Trust</div>
+<div class="font-data-mono-sm text-on-surface-variant uppercase">SYSTEMIC SCORE: 9.4</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">check_circle</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low/50 rounded-lg border border-outline-variant/30 cursor-pointer hover:border-primary/40 transition-colors">
+<div class="w-10 h-10 rounded bg-on-surface-variant/10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-body-lg">Apex Liquidity Corp</div>
+<div class="font-data-mono-sm text-on-surface-variant uppercase">SYSTEMIC SCORE: 8.1</div>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low/50 rounded-lg border border-outline-variant/30 cursor-pointer hover:border-primary/40 transition-colors">
+<div class="w-10 h-10 rounded bg-on-surface-variant/10 flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-body-lg">Prime Sovereign Fund</div>
+<div class="font-data-mono-sm text-on-surface-variant uppercase">SYSTEMIC SCORE: 7.9</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant/30 rounded-lg font-label-caps hover:bg-surface-container-highest transition-colors">SEARCH ALL INSTITUTIONS</button>
+</section>
+<!-- Market Shock Variables -->
+<section class="glass-panel rounded-xl p-stack-md">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">bolt</span>
+                        SHOCK VARIABLES
+                    </h2>
+</div>
+<div class="space-y-stack-lg">
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-on-surface-variant">Interest Rate Hike (bps)</label>
+<span class="font-data-mono-lg text-primary text-data-mono-lg">+250</span>
+</div>
+<input class="w-full" max="1000" min="0" type="range" value="250"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-on-surface-variant">Liquidity Crunch (%)</label>
+<span class="font-data-mono-lg text-tertiary text-data-mono-lg">15%</span>
+</div>
+<input class="w-full" max="100" min="0" style="accent-color: #ffb3ad;" type="range" value="15"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-on-surface-variant">Equity Market Drawdown</label>
+<span class="font-data-mono-lg text-tertiary text-data-mono-lg">32%</span>
+</div>
+<input class="w-full" max="80" min="0" style="accent-color: #ffb3ad;" type="range" value="32"/>
+</div>
+<div class="pt-4 space-y-3">
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary bg-surface" type="checkbox"/>
+<label class="font-body-sm">Include Secondary Contagion</label>
+</div>
+<div class="flex items-center gap-2">
+<input class="rounded border-outline text-primary focus:ring-primary bg-surface" type="checkbox"/>
+<label class="font-body-sm">Automated Regulatory Response</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Middle Column: Visualizer -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<!-- Simulation Canvas -->
+<div class="glass-panel rounded-xl flex-1 relative min-h-[400px] overflow-hidden group">
+<div class="absolute inset-0 p-container-padding pointer-events-none z-10">
+<div class="flex justify-between items-start">
+<div class="bg-surface/80 border border-outline-variant px-3 py-1 rounded backdrop-blur-md">
+<div class="font-label-caps text-[10px] text-on-surface-variant">CURRENT NODE</div>
+<div class="font-data-mono-sm text-primary uppercase">GZT.NYSE - ALERT LEVEL 4</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="w-2 h-2 rounded-full bg-primary glow-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary/40"></div>
+<div class="w-2 h-2 rounded-full bg-primary/20"></div>
+</div>
+</div>
+</div>
+<!-- Simulation Visual Placeholder -->
+<div class="absolute inset-0 flex items-center justify-center">
+
+<!-- Overlay Metrics -->
+<div class="absolute bottom-6 left-6 right-6 flex justify-between items-end pointer-events-none">
+<div class="space-y-4">
+<div class="flex gap-2">
+<div class="w-1 h-8 bg-tertiary animate-pulse-slow"></div>
+<div class="w-1 h-12 bg-tertiary"></div>
+<div class="w-1 h-6 bg-tertiary/60"></div>
+<div class="w-1 h-10 bg-tertiary"></div>
+</div>
+<div class="font-data-mono-sm text-tertiary uppercase tracking-widest bg-tertiary-container/10 px-2 py-1 border border-tertiary/20">Real-Time Risk Propagation Detected</div>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-caps font-bold hover:bg-primary-fixed-dim transition-all active:scale-95 pointer-events-auto flex items-center gap-2">
+<span class="material-symbols-outlined">play_arrow</span>
+                                RUN SIMULATION
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-panel rounded-xl p-stack-md flex flex-col justify-between border-tertiary/30">
+<div>
+<div class="font-label-caps text-on-surface-variant mb-1 uppercase">Total System Impact</div>
+<div class="font-data-mono-lg text-display-lg text-tertiary glow-tertiary">$4.2T</div>
+</div>
+<div class="flex items-center gap-2 text-tertiary font-body-sm mt-2">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>CRITICAL VOLATILITY</span>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-stack-md flex flex-col justify-between">
+<div>
+<div class="font-label-caps text-on-surface-variant mb-1 uppercase">Days to Crisis</div>
+<div class="font-data-mono-lg text-display-lg text-secondary">14.5</div>
+</div>
+<div class="flex items-center gap-2 text-secondary font-body-sm mt-2">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>VELOCITY: ACCELERATED</span>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-stack-md flex flex-col justify-between bg-surface-container-highest/30">
+<div class="flex justify-between items-start">
+<div class="font-label-caps text-on-surface-variant mb-1 uppercase">Domino Chain</div>
+<span class="material-symbols-outlined text-on-surface-variant">account_tree</span>
+</div>
+<div class="space-y-2 mt-4">
+<div class="flex justify-between items-center text-[10px] font-data-mono-sm">
+<span>TIER 1 FALLOUT</span>
+<span class="text-tertiary">88%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1 overflow-hidden">
+<div class="bg-tertiary h-full w-[88%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-data-mono-sm">
+<span>TIER 2 FALLOUT</span>
+<span class="text-secondary">42%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1 overflow-hidden">
+<div class="bg-secondary h-full w-[42%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-md border-t border-outline-variant/20 shadow-2xl h-16">
+<div class="flex justify-around items-center px-4 py-2 h-full max-w-[1440px] mx-auto">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1 uppercase">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-caps text-label-caps mt-1 uppercase">Domino Path</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary transition-all cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-caps text-label-caps mt-1 uppercase">Institutions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed-variant/20 rounded-xl py-1 px-4 scale-110 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined">shutter_speed</span>
+<span class="font-label-caps text-label-caps mt-1 uppercase">Stress Test</span>
+</div>
+</div>
+</footer>
+<!-- Atmosphere / Micro-interactions -->
+<script>
+        // Simple range slider update logic
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            slider.addEventListener('input', (e) => {
+                const valueDisplay = e.target.closest('.space-y-2').querySelector('.font-data-mono-lg');
+                if (valueDisplay) {
+                    const unit = valueDisplay.innerText.includes('%') ? '%' : (valueDisplay.innerText.includes('+') ? '+' : '');
+                    const label = valueDisplay.innerText.replace(/[+%]/g, '');
+                    // Simulation visual feedback logic would go here
+                }
+            });
+        });
+
+        // Run simulation logic
+        const runBtn = document.querySelector('button.bg-primary');
+        runBtn.addEventListener('click', () => {
+            runBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> CALCULATING...';
+            runBtn.disabled = true;
+            
+            setTimeout(() => {
+                runBtn.innerHTML = '<span class="material-symbols-outlined">play_arrow</span> RUN SIMULATION';
+                runBtn.disabled = false;
+                // Add success pulse or result flash
+            }, 1800);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial Domino | Systemic Risk Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed": "#2a1700",
+                    "tertiary": "#ffb3ad",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "on-primary-container": "#00422b",
+                    "on-tertiary-fixed-variant": "#930013",
+                    "primary-fixed-dim": "#4edea3",
+                    "on-primary": "#003824",
+                    "inverse-primary": "#006c49",
+                    "on-secondary": "#472a00",
+                    "tertiary-fixed-dim": "#ffb3ad",
+                    "on-tertiary": "#68000a",
+                    "on-tertiary-fixed": "#410004",
+                    "tertiary-fixed": "#ffdad7",
+                    "on-primary-fixed": "#002113",
+                    "surface-container-low": "#131b2e",
+                    "primary": "#4edea3",
+                    "on-surface-variant": "#bbcabf",
+                    "error-container": "#93000a",
+                    "surface": "#0b1326",
+                    "surface-container-highest": "#2d3449",
+                    "primary-fixed": "#6ffbbe",
+                    "on-surface": "#dae2fd",
+                    "on-background": "#dae2fd",
+                    "on-tertiary-container": "#79000e",
+                    "surface-tint": "#4edea3",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#5b3800",
+                    "primary-container": "#10b981",
+                    "secondary": "#ffb95f",
+                    "surface-container": "#171f33",
+                    "surface-container-high": "#222a3d",
+                    "tertiary-container": "#ff7a73",
+                    "inverse-surface": "#dae2fd",
+                    "surface-variant": "#2d3449",
+                    "surface-dim": "#0b1326",
+                    "inverse-on-surface": "#283044",
+                    "on-primary-fixed-variant": "#005236",
+                    "outline": "#86948a",
+                    "surface-bright": "#31394d",
+                    "secondary-fixed": "#ffddb8",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "background": "#0b1326",
+                    "secondary-container": "#ee9800",
+                    "surface-container-lowest": "#060e20",
+                    "outline-variant": "#3c4a42"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "data-mono-sm": ["JetBrains Mono"],
+                    "data-mono-lg": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "data-mono-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "data-mono-lg": ["18px", {"lineHeight": "1.2", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; overflow: hidden; }
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .terminal-grid { background-image: radial-gradient(rgba(78, 222, 163, 0.05) 1px, transparent 1px); background-size: 40px 40px; }
+        .node-glow-critical { filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6)); }
+        .node-glow-safe { filter: drop-shadow(0 0 4px rgba(78, 222, 163, 0.3)); }
+        .connection-line { stroke-dasharray: 5; animation: dash 20s linear infinite; }
+        @keyframes dash { to { stroke-dashoffset: -1000; } }
+        .scanning-line { height: 2px; width: 100%; background: linear-gradient(90deg, transparent, #4edea3, transparent); position: absolute; top: 0; left: 0; animation: scan 8s linear infinite; z-index: 10; opacity: 0.2; }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-lg text-body-lg">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex items-center justify-between px-container-padding h-16 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">hub</span>
+<h1 class="font-display-lg text-display-lg font-bold text-primary dark:text-primary uppercase tracking-tighter text-[20px]">FINANCIAL DOMINO</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-headline-md text-headline-md tracking-tight text-primary font-bold transition-colors duration-200" href="#">Domino Path</a>
+<a class="font-headline-md text-headline-md tracking-tight text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+<a class="font-headline-md text-headline-md tracking-tight text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Stress Test</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">monitoring</span>
+<div class="w-8 h-8 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative w-full h-screen terminal-grid pt-16 flex overflow-hidden">
+<!-- Background Shader/Atmosphere -->
+
+<div class="scanning-line"></div>
+<!-- Right Side Panel: System Metrics -->
+<aside class="absolute left-container-padding top-24 w-80 z-20 flex flex-col gap-gutter">
+<div class="glass bg-surface-container-low/70 border border-outline-variant/30 p-4 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant">SYSTEM STATUS</h3>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] font-data-mono-sm text-primary uppercase">Live Feed</span>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-on-surface mb-1">
+<span class="text-body-sm font-body-sm">Global Liquidity</span>
+<span class="font-data-mono-sm text-data-mono-sm">84.2%</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[84%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-on-surface mb-1">
+<span class="text-body-sm font-body-sm">Systemic Entropy</span>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary">0.124Δ</span>
+</div>
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[12%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="glass bg-surface-container-low/70 border border-outline-variant/30 p-4 rounded-xl">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase">Critical Nodes</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-2 bg-surface-container-highest/30 border-l-2 border-error">
+<div class="flex flex-col">
+<span class="text-body-sm font-semibold">G-SIB Alpha</span>
+<span class="text-[10px] text-on-surface-variant font-data-mono-sm uppercase">Tier 1 Ratio: 4.2%</span>
+</div>
+<span class="text-error font-data-mono-sm text-data-mono-sm">-18%</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-highest/30 border-l-2 border-secondary">
+<div class="flex flex-col">
+<span class="text-body-sm font-semibold">Euro-Clearing House</span>
+<span class="text-[10px] text-on-surface-variant font-data-mono-sm uppercase">Exposure: $4.2T</span>
+</div>
+<span class="text-secondary font-data-mono-sm text-data-mono-sm">+2.1%</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Network Visualization Canvas -->
+<div class="flex-1 relative cursor-crosshair">
+<svg class="w-full h-full" id="network-svg" preserveaspectratio="xMidYMid slice" viewbox="0 0 1000 800">
+<!-- Connections (Links) -->
+<g id="links-group" stroke="rgba(78, 222, 163, 0.15)" stroke-width="1"></g>
+<!-- Nodes -->
+<g id="nodes-group"></g>
+</svg>
+<!-- Bottom Control Cluster -->
+<div class="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-40">
+<button class="group relative px-8 py-3 bg-primary text-on-primary font-bold rounded-xl flex items-center gap-3 active:scale-95 transition-all shadow-[0_0_20px_rgba(78,222,163,0.3)]" id="play-sim">
+<span class="material-symbols-outlined fill-1" id="sim-icon">play_arrow</span>
+<span class="uppercase tracking-widest text-sm">Play Simulation</span>
+<div class="absolute -inset-0.5 border border-primary rounded-xl opacity-50 group-hover:scale-110 transition-transform"></div>
+</button>
+<div class="glass px-6 py-2 rounded-full border border-outline-variant/30 bg-surface-container-lowest/80 flex gap-6 items-center">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-[10px] font-label-caps">Stable</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-[10px] font-label-caps">Volatility</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error animate-pulse"></span>
+<span class="text-[10px] font-label-caps">Insolvency</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert Toast Overlay (Hidden by default) -->
+<div class="fixed top-20 right-container-padding z-50 transform translate-x-[120%] transition-transform duration-500" id="cascade-alert">
+<div class="glass bg-error-container/20 border border-error/50 p-4 rounded-xl flex items-start gap-4 w-80">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<h4 class="font-headline-sm text-error font-bold mb-1">CASCADING FAILURE</h4>
+<p class="text-body-sm text-on-error-container">Systemic risk threshold exceeded at Node 14. Default contagion propagating through Tier-2 channels.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-md border-t border-outline-variant/20">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed-variant/20 rounded-xl py-1 px-3 scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-caps text-label-caps">Domino Path</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-caps text-label-caps">Institutions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 hover:text-secondary cursor-pointer">
+<span class="material-symbols-outlined">shutter_speed</span>
+<span class="font-label-caps text-label-caps">Stress Test</span>
+</div>
+</div>
+</footer>
+<script>
+        const svg = document.getElementById('network-svg');
+        const nodesGroup = document.getElementById('nodes-group');
+        const linksGroup = document.getElementById('links-group');
+        const playBtn = document.getElementById('play-sim');
+        const simIcon = document.getElementById('sim-icon');
+        const alertBox = document.getElementById('cascade-alert');
+
+        const nodeCount = 30;
+        const nodes = [];
+        const links = [];
+        let simulationActive = false;
+
+        // Init Nodes
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push({
+                id: i,
+                x: 100 + Math.random() * 800,
+                y: 100 + Math.random() * 600,
+                radius: 4 + Math.random() * 12,
+                status: 'stable',
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            });
+        }
+
+        // Init Links (random but clustered)
+        nodes.forEach((n, i) => {
+            const potentialLinks = Math.floor(Math.random() * 3) + 1;
+            for (let j = 0; j < potentialLinks; j++) {
+                const target = Math.floor(Math.random() * nodeCount);
+                if (target !== i) {
+                    links.push({ source: i, target: target });
+                }
+            }
+        });
+
+        function render() {
+            nodesGroup.innerHTML = '';
+            linksGroup.innerHTML = '';
+
+            links.forEach(l => {
+                const s = nodes[l.source];
+                const t = nodes[l.target];
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', s.x);
+                line.setAttribute('y1', s.y);
+                line.setAttribute('x2', t.x);
+                line.setAttribute('y2', t.y);
+                line.setAttribute('class', 'connection-line');
+                
+                // Style link based on health
+                if (s.status === 'failed' || t.status === 'failed') {
+                    line.setAttribute('stroke', 'rgba(239, 68, 68, 0.4)');
+                    line.setAttribute('stroke-width', '2');
+                } else {
+                    line.setAttribute('stroke', 'rgba(78, 222, 163, 0.2)');
+                    line.setAttribute('stroke-width', '1');
+                }
+                linksGroup.appendChild(line);
+            });
+
+            nodes.forEach(n => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', n.x);
+                circle.setAttribute('cy', n.y);
+                circle.setAttribute('r', n.radius);
+                
+                let color = '#4edea3';
+                let className = 'node-glow-safe';
+                if (n.status === 'failed') {
+                    color = '#ef4444';
+                    className = 'node-glow-critical animate-pulse';
+                } else if (n.status === 'warning') {
+                    color = '#ffb95f';
+                }
+
+                circle.setAttribute('fill', color);
+                circle.setAttribute('class', className);
+                nodesGroup.appendChild(circle);
+
+                // Movement
+                n.x += n.vx;
+                n.y += n.vy;
+
+                // Bounce
+                if (n.x < 50 || n.x > 950) n.vx *= -1;
+                if (n.y < 50 || n.y > 750) n.vy *= -1;
+            });
+
+            requestAnimationFrame(render);
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (simulationActive) return;
+            simulationActive = true;
+            simIcon.textContent = 'restart_alt';
+            
+            // Trigger Cascade
+            const startNode = Math.floor(Math.random() * nodeCount);
+            nodes[startNode].status = 'failed';
+            nodes[startNode].radius *= 1.5;
+
+            alertBox.classList.remove('translate-x-[120%]');
+            
+            let count = 0;
+            const cascadeInterval = setInterval(() => {
+                count++;
+                const currentFailed = nodes.filter(n => n.status === 'failed');
+                currentFailed.forEach(failedNode => {
+                    links.forEach(l => {
+                        if (l.source === failedNode.id && Math.random() > 0.7) {
+                            nodes[l.target].status = 'failed';
+                        }
+                    });
+                });
+
+                if (count > 20) {
+                    clearInterval(cascadeInterval);
+                    setTimeout(() => {
+                        simulationActive = false;
+                        simIcon.textContent = 'play_arrow';
+                        alertBox.classList.add('translate-x-[120%]');
+                        // Reset statuses gradually
+                        nodes.forEach(n => {
+                            n.status = 'stable';
+                            n.radius = 4 + Math.random() * 12;
+                        });
+                    }, 5000);
+                }
+            }, 500);
+        });
+
+        render();
+    </script>
+</body></html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FINANCIAL DOMINO | Global Risk Matrix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(60, 74, 66, 0.3);
+        }
+        .emergency-glow {
+            box-shadow: 0px 0px 8px rgba(239, 68, 68, 0.4);
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+        }
+        .domino-pulse {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.98); }
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bbcabf",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#283044",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#ffddb8",
+                        "tertiary": "#ffb3ad",
+                        "on-secondary-container": "#5b3800",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary": "#003824",
+                        "inverse-primary": "#006c49",
+                        "on-secondary": "#472a00",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#68000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#0b1326",
+                        "primary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#002113",
+                        "secondary": "#ffb95f",
+                        "on-primary-container": "#00422b",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-variant": "#2d3449",
+                        "outline-variant": "#3c4a42",
+                        "secondary-container": "#ee9800",
+                        "outline": "#86948a",
+                        "on-secondary-fixed": "#2a1700",
+                        "error-container": "#93000a",
+                        "surface-container": "#171f33",
+                        "on-tertiary-container": "#79000e",
+                        "on-primary-fixed-variant": "#005236",
+                        "primary-container": "#10b981",
+                        "tertiary-container": "#ff7a73",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-surface": "#dae2fd",
+                        "primary": "#4edea3",
+                        "background": "#0b1326",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-high": "#222a3d",
+                        "surface-tint": "#4edea3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "data-mono-sm": ["JetBrains Mono"],
+                        "data-mono-lg": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "data-mono-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "data-mono-lg": ["18px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="cyber-grid min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 left-0 top-0 fixed bg-surface-container dark:bg-surface-container border-r border-outline-variant/20 flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-sm text-headline-sm font-black text-on-surface">MISSION CONTROL</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">Global Risk Matrix v4.2</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="group cursor-pointer bg-primary/10 text-primary border-l-4 border-primary flex items-center px-6 py-3 transition-all">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-caps text-label-caps">Risk Dashboard</span>
+</div>
+<div class="group cursor-pointer text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center px-6 py-3">
+<span class="material-symbols-outlined mr-3">hub</span>
+<span class="font-label-caps text-label-caps">Domino Path</span>
+</div>
+<div class="group cursor-pointer text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center px-6 py-3">
+<span class="material-symbols-outlined mr-3">account_balance</span>
+<span class="font-label-caps text-label-caps">Institution Directory</span>
+</div>
+<div class="group cursor-pointer text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center px-6 py-3">
+<span class="material-symbols-outlined mr-3">simulation</span>
+<span class="font-label-caps text-label-caps">Stress Test Simulator</span>
+</div>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded hover:brightness-110 active:scale-95 duration-100">
+                INITIATE PROTOCOL
+            </button>
+</div>
+<div class="mt-auto border-t border-outline-variant/10 pt-4">
+<div class="group cursor-pointer text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center px-6 py-2">
+<span class="material-symbols-outlined mr-3 text-sm">help_center</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</div>
+<div class="group cursor-pointer text-on-surface-variant opacity-70 hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center px-6 py-2">
+<span class="material-symbols-outlined mr-3 text-sm">history_edu</span>
+<span class="font-label-caps text-label-caps">Logs</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-container-padding h-16 z-40 pl-72">
+<div class="flex items-center space-x-6">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary dark:text-primary">FINANCIAL DOMINO</span>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<div class="flex space-x-4">
+<span class="font-headline-sm text-headline-sm font-data-mono-sm text-data-mono-sm text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer">LIVE MATRIX</span>
+<span class="font-headline-sm text-headline-sm font-data-mono-sm text-data-mono-sm text-on-surface-variant font-medium hover:text-primary transition-colors cursor-pointer">HISTORICAL</span>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-surface-container-highest px-3 py-1.5 rounded-lg border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-data-mono-sm w-48 text-on-surface" placeholder="Trace Entity ID..." type="text"/>
+</div>
+<div class="flex items-center space-x-3 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">terminal</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/40">
+<img class="object-cover w-full h-full" data-alt="A professional close-up portrait of a Chief Regulatory Officer, high-contrast cinematic lighting with a subtle teal and blue color cast, wearing futuristic corporate attire, against a backdrop of blurred digital data streams and monitors, emphasizing authority and technical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCybtfaKHYk7bGRUo3bQq4VhEqK_eXOjkOETw3-4-r0ooGv8XOdGQH26bB3HQiOF2ngZLlZXoVDCeDoqrI6wGZuHAtQUK_QlZ6vqFJMv3va_YGOdaWC36jTooLto_LkZYJuSXBQU020mwF1J4-CKUyIGDOiB9QIjDKKSa17a8bDPJm0dvT5rHdtjaLUgOEkg437QX1K15f3d0V7zc9AC3X-ZUykj79DD2Q0FdJpTKPGmWZrf4yeZxj9-wg08AeeEORIv0SaOmR3NDPc"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-72 pr-gutter py-gutter space-y-6">
+<!-- High Level Indicators Row -->
+<div class="grid grid-cols-4 gap-4">
+<div class="glass-panel p-4 rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">VOLATILITY INDEX (VIX)</span>
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-data-mono-lg text-data-mono-lg text-primary">24.82</span>
+<span class="text-[10px] font-data-mono-sm text-primary">+1.4%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-2 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-2/3"></div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex flex-col justify-between border-tertiary/20">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LIQUIDITY GAP</span>
+<span class="material-symbols-outlined text-tertiary text-sm">warning</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-data-mono-lg text-data-mono-lg text-tertiary">-$14.2B</span>
+<span class="text-[10px] font-data-mono-sm text-tertiary">-8.2%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-2 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-tertiary w-3/4"></div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">INTERBANK SPREAD</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">table_convert</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-data-mono-lg text-data-mono-lg text-on-surface">12.5bps</span>
+<span class="text-[10px] font-data-mono-sm text-on-surface-variant">STABLE</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-2 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-on-surface-variant w-1/4"></div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex flex-col justify-between border-secondary/20">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">LEVERAGE RATIO</span>
+<span class="material-symbols-outlined text-secondary text-sm">equalizer</span>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<span class="font-data-mono-lg text-data-mono-lg text-secondary">4.2x</span>
+<span class="text-[10px] font-data-mono-sm text-secondary">CAUTION</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-2 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-secondary w-1/2"></div>
+</div>
+</div>
+</div>
+<!-- Central Matrix Row -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Large Score Gauge -->
+<div class="col-span-4 glass-panel rounded-lg p-6 flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-4 left-6">
+<span class="font-label-caps text-label-caps text-on-surface-variant">SYSTEMIC RISK SCORE</span>
+</div>
+<!-- Custom Gauge -->
+<div class="relative w-64 h-64 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="100" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary domino-pulse" cx="128" cy="128" fill="transparent" r="100" stroke="currentColor" stroke-dasharray="628" stroke-dashoffset="188" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-primary leading-none">72</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-2 tracking-widest">ELEVATED</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-8 w-full border-t border-outline-variant/20 pt-6">
+<div class="text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-1">PROBABILITY OF DEFAULT</p>
+<p class="font-data-mono-lg text-data-mono-lg text-on-surface">14.2%</p>
+</div>
+<div class="text-center">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-1">CONTAGION RADIUS</p>
+<p class="font-data-mono-lg text-data-mono-lg text-on-surface">4 NODES</p>
+</div>
+</div>
+
+</div>
+<!-- Risk Events Feed -->
+<div class="col-span-8 glass-panel rounded-lg flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant/20 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">REAL-TIME RISK EVENTS</span>
+<div class="flex space-x-2">
+<div class="px-2 py-1 bg-error-container text-on-error-container text-[9px] font-label-caps rounded border border-error/30 animate-pulse">CRITICAL (2)</div>
+<div class="px-2 py-1 bg-surface-container-highest text-on-surface-variant text-[9px] font-label-caps rounded">AUTO-REFRESH: 2S</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[400px] scrollbar-hide">
+<table class="w-full text-left font-data-mono-sm text-data-mono-sm">
+<thead>
+<tr class="text-[10px] text-on-surface-variant bg-surface-container-low/50 sticky top-0 backdrop-blur-md">
+<th class="px-6 py-3 font-medium">TIMESTAMP</th>
+<th class="px-6 py-3 font-medium">ENTITY ID</th>
+<th class="px-6 py-3 font-medium">EVENT TYPE</th>
+<th class="px-6 py-3 font-medium">SEVERITY</th>
+<th class="px-6 py-3 font-medium text-right">MAGNITUDE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="px-6 py-4 text-on-surface-variant">14:22:01.04</td>
+<td class="px-6 py-4 text-primary">JP-4091-MOR</td>
+<td class="px-6 py-4">Counterparty Breach</td>
+<td class="px-6 py-4"><span class="text-tertiary border border-tertiary/30 px-1.5 py-0.5 rounded text-[10px]">CRITICAL</span></td>
+<td class="px-6 py-4 text-right font-bold text-tertiary">-$420M</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="px-6 py-4 text-on-surface-variant">14:21:44.29</td>
+<td class="px-6 py-4 text-primary">EU-8822-BNP</td>
+<td class="px-6 py-4">Margin Call Failure</td>
+<td class="px-6 py-4"><span class="text-secondary border border-secondary/30 px-1.5 py-0.5 rounded text-[10px]">HIGH</span></td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">-$88M</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="px-6 py-4 text-on-surface-variant">14:21:12.88</td>
+<td class="px-6 py-4 text-primary">CN-1102-ICB</td>
+<td class="px-6 py-4">Liquidity Withdrawal</td>
+<td class="px-6 py-4"><span class="text-on-surface-variant border border-outline-variant px-1.5 py-0.5 rounded text-[10px]">MEDIUM</span></td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">-$1.2B</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="px-6 py-4 text-on-surface-variant">14:20:55.10</td>
+<td class="px-6 py-4 text-primary">US-5500-FED</td>
+<td class="px-6 py-4">Repo Facility Adjust</td>
+<td class="px-6 py-4"><span class="text-primary border border-primary/30 px-1.5 py-0.5 rounded text-[10px]">NORMAL</span></td>
+<td class="px-6 py-4 text-right font-bold text-primary">+$15B</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="px-6 py-4 text-on-surface-variant">14:20:01.04</td>
+<td class="px-6 py-4 text-primary">CH-2210-CSG</td>
+<td class="px-6 py-4">Tier 1 Threshold</td>
+<td class="px-6 py-4"><span class="text-secondary border border-secondary/30 px-1.5 py-0.5 rounded text-[10px]">HIGH</span></td>
+<td class="px-6 py-4 text-right font-bold text-on-surface">-2.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Institutional Hotspots -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">INSTITUTIONAL HOTSPOTS</span>
+<span class="text-[10px] font-data-mono-sm text-primary cursor-pointer hover:underline">EXPAND GLOBAL MAP</span>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<!-- Institution Card 1 -->
+<div class="glass-panel p-4 rounded-lg group hover:border-primary/50 transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-surface-container-highest rounded-full flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-lg">account_balance</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[13px] text-on-surface leading-tight">Vanguard Capital</h4>
+<p class="text-[10px] font-data-mono-sm text-on-surface-variant opacity-60">US-VAN-01</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-sm text-primary">9.4%</span>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest/50 rounded flex items-end px-1 space-x-0.5 overflow-hidden">
+<div class="flex-1 bg-primary/20 h-2"></div>
+<div class="flex-1 bg-primary/20 h-4"></div>
+<div class="flex-1 bg-primary/20 h-3"></div>
+<div class="flex-1 bg-primary/20 h-6"></div>
+<div class="flex-1 bg-primary/40 h-8"></div>
+<div class="flex-1 bg-primary h-10"></div>
+</div>
+<div class="mt-3 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+<span>24H VOLATILITY</span>
+<span class="text-primary">+12.2%</span>
+</div>
+</div>
+<!-- Institution Card 2 -->
+<div class="glass-panel p-4 rounded-lg border-tertiary/20 group hover:border-tertiary transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-surface-container-highest rounded-full flex items-center justify-center border border-tertiary/30">
+<span class="material-symbols-outlined text-tertiary text-lg">account_balance</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[13px] text-on-surface leading-tight">Atlas Global</h4>
+<p class="text-[10px] font-data-mono-sm text-on-surface-variant opacity-60">EU-ATL-99</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-sm text-tertiary">-22.1%</span>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest/50 rounded flex items-end px-1 space-x-0.5 overflow-hidden">
+<div class="flex-1 bg-tertiary h-10"></div>
+<div class="flex-1 bg-tertiary/80 h-8"></div>
+<div class="flex-1 bg-tertiary/60 h-6"></div>
+<div class="flex-1 bg-tertiary/40 h-4"></div>
+<div class="flex-1 bg-tertiary/20 h-3"></div>
+<div class="flex-1 bg-tertiary/20 h-2"></div>
+</div>
+<div class="mt-3 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+<span>LIQUIDITY STRESS</span>
+<span class="text-tertiary">CRITICAL</span>
+</div>
+</div>
+<!-- Institution Card 3 -->
+<div class="glass-panel p-4 rounded-lg border-secondary/20 group hover:border-secondary transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-surface-container-highest rounded-full flex items-center justify-center border border-secondary/30">
+<span class="material-symbols-outlined text-secondary text-lg">account_balance</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[13px] text-on-surface leading-tight">Nexus Clearing</h4>
+<p class="text-[10px] font-data-mono-sm text-on-surface-variant opacity-60">CN-NEX-44</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-sm text-secondary">3.1x</span>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest/50 rounded flex items-end px-1 space-x-0.5 overflow-hidden">
+<div class="flex-1 bg-secondary/20 h-5"></div>
+<div class="flex-1 bg-secondary/40 h-6"></div>
+<div class="flex-1 bg-secondary/20 h-5"></div>
+<div class="flex-1 bg-secondary h-8"></div>
+<div class="flex-1 bg-secondary/60 h-7"></div>
+<div class="flex-1 bg-secondary h-9"></div>
+</div>
+<div class="mt-3 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+<span>LEVERAGE ALERT</span>
+<span class="text-secondary">WARNING</span>
+</div>
+</div>
+<!-- Institution Card 4 -->
+<div class="glass-panel p-4 rounded-lg group hover:border-on-surface transition-all cursor-pointer">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2">
+<div class="w-8 h-8 bg-surface-container-highest rounded-full flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">account_balance</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[13px] text-on-surface leading-tight">Summit Trust</h4>
+<p class="text-[10px] font-data-mono-sm text-on-surface-variant opacity-60">US-SUM-12</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-sm text-on-surface">1.0%</span>
+</div>
+</div>
+<div class="h-10 w-full bg-surface-container-lowest/50 rounded flex items-end px-1 space-x-0.5 overflow-hidden">
+<div class="flex-1 bg-on-surface-variant/20 h-4"></div>
+<div class="flex-1 bg-on-surface-variant/20 h-4"></div>
+<div class="flex-1 bg-on-surface-variant/40 h-5"></div>
+<div class="flex-1 bg-on-surface-variant/40 h-5"></div>
+<div class="flex-1 bg-on-surface-variant h-4"></div>
+<div class="flex-1 bg-on-surface-variant h-4"></div>
+</div>
+<div class="mt-3 flex justify-between items-center text-[10px] font-label-caps text-on-surface-variant">
+<span>HEALTH RATING</span>
+<span class="text-on-surface">STABLE</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Stats / Terminal -->
+<footer class="fixed bottom-0 left-0 right-0 h-8 bg-surface-container-lowest border-t border-outline-variant/20 z-50 pl-64 px-4 flex items-center justify-between font-data-mono-sm text-[10px] text-on-surface-variant/50 uppercase">
+<div class="flex items-center space-x-6">
+<span class="flex items-center"><span class="w-1.5 h-1.5 bg-primary rounded-full mr-2 animate-pulse"></span> SYSTEM ONLINE</span>
+<span>LATENCY: 12ms</span>
+<span>DB LOAD: 22%</span>
+</div>
+<div class="flex items-center space-x-6">
+<span class="text-primary">ENCRYPTED PROTOCOL AES-256</span>
+<span class="text-on-surface">SESSION: FX-992-ALPHA</span>
+<span>© 2024 FINANCIAL DOMINO</span>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Update timestamps and simulated data
+        function updateTimestamps() {
+            const now = new Date();
+            const tsElements = document.querySelectorAll('tbody tr td:first-child');
+            tsElements.forEach((el, index) => {
+                const randomOffset = index * 2300;
+                const pastTime = new Date(now.getTime() - randomOffset);
+                const h = String(pastTime.getHours()).padStart(2, '0');
+                const m = String(pastTime.getMinutes()).padStart(2, '0');
+                const s = String(pastTime.getSeconds()).padStart(2, '0');
+                const ms = String(pastTime.getMilliseconds()).padStart(2, '0').slice(0,2);
+                el.innerText = `${h}:${m}:${s}.${ms}`;
+            });
+        }
+
+        // Randomly pulse critical alerts
+        setInterval(() => {
+            const gaugeValue = document.querySelector('.font-display-lg');
+            const current = parseInt(gaugeValue.innerText);
+            const fluctuation = Math.floor(Math.random() * 3) - 1;
+            gaugeValue.innerText = current + fluctuation;
+        }, 5000);
+
+        setInterval(updateTimestamps, 1000);
+    </script>
+</body></html>
